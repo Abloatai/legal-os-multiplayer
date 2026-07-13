@@ -29,6 +29,7 @@ export const MODELS: ModelOption[] = [
     { id: "gemini-3-flash-preview", label: "Gemini 3 Flash", group: "Google" },
     { id: "gpt-5.5", label: "GPT-5.5", group: "OpenAI" },
     { id: "gpt-5.4", label: "GPT-5.4", group: "OpenAI" },
+    { id: "gpt-5-mini", label: "GPT-5 Mini", group: "OpenAI" },
 ];
 
 export const SETTINGS_MODELS: ModelOption[] = [
@@ -42,7 +43,7 @@ export const SETTINGS_MODELS: ModelOption[] = [
     { id: "gpt-5.4-lite", label: "GPT-5.4 Lite", group: "OpenAI" },
 ];
 
-export const DEFAULT_MODEL_ID = "gemini-3-flash-preview";
+export const DEFAULT_MODEL_ID = "gpt-5-mini";
 
 export const ALLOWED_MODEL_IDS = new Set(MODELS.map((m) => m.id));
 
