@@ -5,6 +5,7 @@ import {
 } from "../../storage";
 import { convertedPdfKey, docxToPdf } from "../../convert";
 import { createServerSupabase } from "../../supabase";
+import { withDocumentClaim } from "../../../ablo";
 import {
   applyTrackedEdits,
   extractDocxBodyText,
@@ -1103,7 +1104,19 @@ export async function loadCurrentVersionBytes(
  * Called before writing the first 'assistant_edit' row so the history is
  * complete. Idempotent.
  */
-export async function runEditDocument(params: {
+// Public entrypoint: holds an Ablo claim on the document row across the whole
+// read → apply-edits → write-new-version sequence, so a concurrent human save
+// (or a second assistant edit) can't clobber it. Falls back to running
+// uncoordinated when Ablo isn't configured/connected.
+export function runEditDocument(
+  params: Parameters<typeof runEditDocumentInner>[0],
+): ReturnType<typeof runEditDocumentInner> {
+  return withDocumentClaim(params.documentId, () =>
+    runEditDocumentInner(params),
+  );
+}
+
+async function runEditDocumentInner(params: {
   documentId: string;
   userId: string;
   edits: EditInput[];

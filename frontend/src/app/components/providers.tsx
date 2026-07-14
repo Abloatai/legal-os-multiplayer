@@ -1,16 +1,31 @@
 "use client";
 
 import { Suspense } from "react";
+import { AbloProvider } from "@abloatai/ablo/react";
 import { AuthProvider } from "@/app/contexts/AuthContext";
 import { UserProfileProvider } from "@/app/contexts/UserProfileContext";
 import { MfaLoginGate } from "@/app/components/shared/MfaLoginGate";
+import { ablo } from "@/ablo/client";
 
 export function Providers({ children }: { children: React.ReactNode }) {
     return (
         <AuthProvider>
             <UserProfileProvider>
                 <Suspense fallback={<ProviderLoader />}>
-                    <MfaLoginGate>{children}</MfaLoginGate>
+                    <MfaLoginGate>
+                        {/* `fallback="passthrough"` renders the app immediately
+                            instead of blocking on Ablo's first bootstrap, so an
+                            unconfigured or offline Ablo never gates the UI. */}
+                        <AbloProvider
+                            client={ablo}
+                            fallback="passthrough"
+                            onError={(err) =>
+                                console.warn("[ablo]", err)
+                            }
+                        >
+                            {children}
+                        </AbloProvider>
+                    </MfaLoginGate>
                 </Suspense>
             </UserProfileProvider>
         </AuthProvider>

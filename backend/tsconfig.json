@@ -12,7 +12,10 @@
     "resolveJsonModule": true,
     "types": ["node", "express", "cors", "multer"],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@abloatai/ablo/schema": [
+        "./node_modules/@abloatai/ablo/dist/schema/index.d.ts"
+      ]
     }
   },
   "include": ["src/**/*"],
